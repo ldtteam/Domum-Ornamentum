@@ -1,6 +1,6 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "domum_ornamentum:block/timber_frame/dynamic_timberframe_item_spec"
+    "type": "domum_ornamentum:materially_textured_item",
+    "parent": "domum_ornamentum:item/dynamic_timberframe"
   }
 }

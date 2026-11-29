@@ -1,6 +1,6 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "domum_ornamentum:block/timber_frame/one_crossed_lr_spec"
+    "type": "domum_ornamentum:materially_textured_item",
+    "parent": "domum_ornamentum:item/timber_frame/one_crossed_lr"
   }
 }

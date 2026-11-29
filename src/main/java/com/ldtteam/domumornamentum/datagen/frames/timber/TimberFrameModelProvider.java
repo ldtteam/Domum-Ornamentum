@@ -10,7 +10,6 @@ import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.MultiVariant;
 import net.minecraft.client.data.models.blockstates.ConditionBuilder;
 import net.minecraft.client.data.models.blockstates.MultiPartGenerator;
-import net.minecraft.client.data.models.model.ItemModelUtils;
 import net.minecraft.client.renderer.block.dispatch.VariantMutator;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
@@ -77,12 +76,10 @@ public class TimberFrameModelProvider extends BaseModelProvider {
 
         blockModels.blockStateOutput.accept(multipart);
 
-        // Item model: references the hand-crafted geometry directly (items have no block entity,
-        // so they render with the default textures).
-        itemModels.itemModelOutput.accept(
-                timberFrameBlock.asItem(),
-                ItemModelUtils.plainModel(specLoc)
-        );
+        // Root item model is a materially_textured_item referencing the hand-crafted per-type geometry
+        // under models/item/timber_frame/ (display transforms live there); at runtime each stack renders
+        // its materialization per its TEXTURE_DATA component.
+        createMateriallyTexturedItemModel(itemModels, timberFrameBlock, itemModelLoc("timber_frame/" + blockName));
     }
 
     private VariantMutator getXRotationMutator(Direction direction) {

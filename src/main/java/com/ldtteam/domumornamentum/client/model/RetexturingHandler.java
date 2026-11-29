@@ -113,6 +113,29 @@ public final class RetexturingHandler {
     }
 
     /**
+     * Item-side counterpart of {@link #retexturedParts}: retextures all quads of a flat (item) quad collection
+     * according to the given texture mapping. Quads on non-re-texturable slots pass through unchanged; erased
+     * slots drop their quads entirely; mapped slots without a matching target texture keep the original quad.
+     */
+    public static List<BakedQuad> retexturedQuads(final QuadCollection base, final MaterialTextureData textureData) {
+        if (textureData.isEmpty()) {
+            return base.getAll(); //nothing to do
+        }
+
+        final ResolvedTargets resolved = resolvedTargets(textureData);
+        final List<BakedQuad> result = new ArrayList<>();
+
+        for (final BakedQuad quad : base.getAll()) {
+            final BakedQuad retextured = processQuad(quad, textureData, resolved);
+            if (retextured != null) {
+                result.add(retextured);
+            }
+        }
+
+        return result;
+    }
+
+    /**
      * @return the retextured quad, {@code quad} unchanged if it is not a re-texturable slot (or has no matching target texture),
      *         or {@code null} if the slot was explicitly erased.
      */

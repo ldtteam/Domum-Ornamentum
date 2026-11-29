@@ -9,7 +9,6 @@ import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.MultiVariant;
 import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
-import net.minecraft.client.data.models.model.ItemModelUtils;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
@@ -55,12 +54,10 @@ public class DynamicTimberFrameModelProvider extends BaseModelProvider {
                 MultiVariantGenerator.dispatch(timberFrameBlock, variant)
         );
 
-        // Item model: references the hand-crafted item geometry directly (items have no block entity,
-        // so they render with the default textures).
-        itemModels.itemModelOutput.accept(
-                timberFrameBlock.asItem(),
-                ItemModelUtils.plainModel(blockModelLoc("timber_frame/dynamic_timberframe_item_spec"))
-        );
+        // Root item model is a materially_textured_item referencing the hand-crafted item geometry
+        // at models/item/dynamic_timberframe (display transforms live there); at runtime each stack renders
+        // its materialization per its TEXTURE_DATA component.
+        createMateriallyTexturedItemModel(itemModels, timberFrameBlock, itemModelLoc("dynamic_timberframe"));
     }
 
     @Override

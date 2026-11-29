@@ -1,6 +1,7 @@
 package com.ldtteam.domumornamentum.datagen;
 
 import com.google.gson.JsonObject;
+import com.ldtteam.domumornamentum.client.model.item.MateriallyTexturedItemModel;
 import com.ldtteam.domumornamentum.util.Constants;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
@@ -139,6 +140,16 @@ public abstract class BaseModelProvider extends ModelProvider {
      */
     protected void createItemModel(ItemModelGenerators itemModels, Item item, Identifier modelLoc) {
         itemModels.itemModelOutput.accept(item, ItemModelUtils.plainModel(modelLoc));
+    }
+
+    /**
+     * Registers a materially textured item model for the given block's item. The generated root item file
+     * references an existing geometry location (under {@code models/item/...}); that geometry must carry the
+     * display transforms. At runtime, each stack renders its materialization per its {@code TEXTURE_DATA}
+     * component via {@link MateriallyTexturedItemModel}.
+     */
+    protected void createMateriallyTexturedItemModel(final ItemModelGenerators itemModels, final Block block, final Identifier parentGeometryLoc) {
+        itemModels.itemModelOutput.accept(block.asItem(), new MateriallyTexturedItemModel.Unbaked(parentGeometryLoc));
     }
 
     /**
